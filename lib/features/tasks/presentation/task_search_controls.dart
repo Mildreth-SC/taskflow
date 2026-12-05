@@ -95,16 +95,24 @@ class _TaskSearchControlsState extends State<TaskSearchControls> {
           onChanged: context.read<TasksViewModel>().setQuery,
         ),
         const SizedBox(height: 12),
-        // Estado: reutiliza el filtro guardado en la sesión 13.
-        SegmentedButton<TaskFilter>(
-          showSelectedIcon: false,
-          segments: [
-            for (final option in TaskFilter.values)
-              ButtonSegment(value: option, label: Text(option.label)),
-          ],
-          selected: {state},
-          onSelectionChanged: (selection) =>
-              context.read<SettingsViewModel>().setFilter(selection.first),
+        // Estado: reutiliza el filtro guardado en la sesión 13. Con texto
+        // grande los segmentos no parten palabras ("Pendiente/s"): crecen y
+        // la fila se puede desplazar de lado.
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SegmentedButton<TaskFilter>(
+            showSelectedIcon: false,
+            segments: [
+              for (final option in TaskFilter.values)
+                ButtonSegment(
+                  value: option,
+                  label: Text(option.label, maxLines: 1, softWrap: false),
+                ),
+            ],
+            selected: {state},
+            onSelectionChanged: (selection) =>
+                context.read<SettingsViewModel>().setFilter(selection.first),
+          ),
         ),
         const SizedBox(height: 8),
         Wrap(

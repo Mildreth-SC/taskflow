@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:taskflow/core/app_theme.dart';
@@ -104,5 +105,21 @@ void main() {
       expect(tester.takeException(), isNull);
     }
     expect(find.text('Guardar'), findsOneWidget);
+  });
+
+  testWidgets('con texto grande los filtros de estado no parten palabras', (
+    tester,
+  ) async {
+    await pumpScreen(tester, const TaskListScreen(), textScale: 1.5);
+    for (final label in ['Todas', 'Pendientes', 'Completadas']) {
+      final text = tester.renderObject<RenderParagraph>(find.text(label));
+      final oneLine = text.getMaxIntrinsicWidth(double.infinity);
+      expect(
+        text.size.width,
+        greaterThanOrEqualTo(oneLine - 0.5),
+        reason: label,
+      );
+    }
+    expect(tester.takeException(), isNull);
   });
 }
