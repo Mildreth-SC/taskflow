@@ -60,7 +60,7 @@ Las cuatro capturas siguientes son evidencias reales ya incluidas en el reposito
 
 ## Aceptación y límites de verificación
 
-Las pruebas automatizadas cubren lista, detalle, navegación, validación, creación y errores recuperables. La comprobación manual de esos cuatro flujos en un Redmi queda pendiente: no se encontró un teléfono conectado. La instalación del APK en el emulador se registra por separado si está disponible; las capturas anteriores no acreditan esa instalación.
+Las pruebas automatizadas cubren lista, detalle, navegación, validación, creación y errores recuperables. La comprobación manual de esos cuatro flujos en un Redmi queda pendiente: no se encontró un teléfono conectado. El APK release se instaló correctamente con adb install -r (Success) en el emulador Pixel 10 el 5 de diciembre de 2026. Se verificó versión 1.0.0 y ausencia de DEBUGGABLE; registro: evidencias/sesion-16-instalacion.txt. No se ejecutó una nueva aceptación manual de los cuatro flujos en esta compilación; las capturas anteriores no acreditan esa comprobación.
 
 ## Limitaciones y próximos pasos
 
