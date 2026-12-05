@@ -1,10 +1,10 @@
 # TaskFlow
 
-App de tareas del curso de Flutter. En esta sesión, `go_router` abre el detalle de una tarea y permite volver al listado. La guía del laboratorio sigue en [LEEME.md](LEEME.md). La procedencia de las capturas está en [EVIDENCIAS.md](EVIDENCIAS.md).
+App de tareas del curso de Flutter. La entrega final reúne búsqueda, filtros, preferencias y accesibilidad; el APK release y el documento de entrega se agregan en la sesión 16. La guía del laboratorio sigue en [LEEME.md](LEEME.md). La procedencia de las capturas está en [EVIDENCIAS.md](EVIDENCIAS.md).
 
-**Video de la ejecución (15,2 s):** [sesion-04-ejecucion.mp4](docs/evidencias/sesion-04-ejecucion.mp4). GitHub no lo reproduce dentro del README; el enlace abre el archivo para verlo o descargarlo.
+**Evidencias de la entrega final:** [docs/evidencias](docs/evidencias).
 
-## Entregas de las cuatro sesiones
+## Entregas de las primeras cuatro sesiones
 
 Cada sesión se entrega con su propia rama de https://github.com/Mildreth-SC/taskflow. La rama muestra el código, el README, las evidencias y el video de esa sesión. Estas ramas se armaron el 7 de noviembre de 2026 a partir de las instantáneas ya publicadas. Los commits nuevos tienen la fecha de esta reconstrucción. Las capturas y los videos son los archivos reales de cada sesión.
 
@@ -15,33 +15,16 @@ Cada sesión se entrega con su propia rama de https://github.com/Mildreth-SC/tas
 | 3 | Listado con `TaskCard`, sin navegación | https://github.com/Mildreth-SC/taskflow/tree/sesion-03 | https://github.com/Mildreth-SC/taskflow/blob/sesion-03/docs/evidencias/sesion-03-ejecucion.mp4 |
 | 4 | Detalle con `go_router` | https://github.com/Mildreth-SC/taskflow/tree/sesion-04 | https://github.com/Mildreth-SC/taskflow/blob/sesion-04/docs/evidencias/sesion-04-ejecucion.mp4 |
 
-## Entrega de esta sesión
-
-La sesión 4 se entrega con la rama `sesion-04`. Esa rama muestra el detalle con `go_router`, este README, las evidencias y el video.
+## Entrega final
 
 - Repositorio: https://github.com/Mildreth-SC/taskflow
-- Rama para entregar: https://github.com/Mildreth-SC/taskflow/tree/sesion-04
-- Video de la ejecución: https://github.com/Mildreth-SC/taskflow/blob/sesion-04/docs/evidencias/sesion-04-ejecucion.mp4
-- Video anterior de 9 s: https://github.com/Mildreth-SC/taskflow/blob/sesion-04/docs/evidencias/sesion-04-listado-detalle-regreso.mp4
-- Listado: https://github.com/Mildreth-SC/taskflow/blob/sesion-04/docs/evidencias/sesion-04-listado.png
-- Detalle: https://github.com/Mildreth-SC/taskflow/blob/sesion-04/docs/evidencias/sesion-04-detalle.png
-- Regreso: https://github.com/Mildreth-SC/taskflow/blob/sesion-04/docs/evidencias/sesion-04-regreso.png
-
-## Objetivo
-
-Mostrar un listado de tareas de ejemplo y, al tocar una tarjeta, la ficha de esa tarea. La ruta del detalle lleva el id (`/task/:id`). Al volver, el listado sigue en pantalla.
+- Evidencias: [docs/evidencias](docs/evidencias)
+- Arquitectura, pruebas y limitaciones: en este README.
+- El APK release y `docs/entrega-final.md` se agregan en la sesión 16.
 
 ## Qué hace la app
 
-El código está en `lib/main.dart`.
-
-- `GoRouter` define dos rutas: `/` (`TaskListScreen`) y `/task/:id` (`TaskDetailScreen`).
-- El listado se titula **Mis tareas**. Cada tarjeta muestra el título, la prioridad, la descripción y un icono de estado (completada o pendiente).
-- Al tocar una tarjeta, `context.push('/task/${id}')` abre el detalle. El detalle busca esa tarea en `demoTasks`.
-- El detalle muestra el título, la descripción completa, un chip `Prioridad: …`, el texto `Estado: completada` o `Estado: pendiente`, y una acción contextual cuyo icono y frase cambian con el estado.
-- **Volver al listado** llama a `context.pop()`. La barra de la pantalla de detalle también muestra la flecha atrás.
-- Hay cinco tareas de ejemplo, con prioridades Alta, Media y Baja.
-- El tema es Material 3, con color de semilla `#1F6F5B`.
+TaskFlow lista tareas, permite buscar por título y filtrar por estado y prioridad, abre el detalle, crea y edita tareas, y guarda el nombre, el tema y el filtro entre ejecuciones. La API es JSONPlaceholder; la app muestra errores y un botón para reintentar cuando falla la red. En **Configuración** se cambia el nombre y el tema (Sistema, Claro u Oscuro).
 
 ## Requisitos
 
@@ -52,11 +35,14 @@ Declarados en `pubspec.yaml`:
 | Dart | `sdk: ^3.13.7` |
 | Flutter | SDK |
 | `go_router` | `^18.1.3` |
+| `provider` | `^6.1.5+1` |
+| `dio` | `^5.11.1` |
+| `shared_preferences` | `^2.5.6` |
 | `cupertino_icons` | `^1.0.8` |
 | `flutter_test` | SDK, dependencia de desarrollo |
 | `flutter_lints` | `^6.0.0`, dependencia de desarrollo |
 
-`pubspec.lock` deja resueltos `go_router` 18.1.3, `cupertino_icons` 1.0.9 y `flutter_lints` 6.0.0. El mismo archivo anota Dart `>=3.13.7 <4.0.0` y Flutter `>=3.47.0`. La app usa `publish_to: none` y la versión `1.0.0+1`.
+`pubspec.lock` deja resueltos `go_router` 18.1.3, `provider` 6.1.5+1, `dio` 5.11.1, `shared_preferences` 2.5.6, `cupertino_icons` 1.0.9 y `flutter_lints` 6.0.0. El mismo archivo anota Dart `>=3.13.7 <4.0.0` y Flutter `>=3.47.0`. La app usa `publish_to: none` y la versión `1.0.0+1`.
 
 ## Ejecutar
 
@@ -70,21 +56,23 @@ flutter run
 Los comandos que ya indica [LEEME.md](LEEME.md):
 
 ```bash
-dart format lib
+dart format lib test
 flutter analyze
 flutter test
 ```
 
-`flutter test` ejecuta la prueba que está en `test/widget_test.dart`: `cada tarjeta abre su detalle y se puede volver`. Esa prueba abre las tareas «Crear el proyecto TaskFlow», «Probar el panel de tareas» y «Preparar el detalle», y comprueba la ruta (`/task/1`, `/task/3`, `/task/5` y la vuelta a `/`), la prioridad, el estado, la acción contextual y el regreso al listado.
+`flutter test` ejecuta 75 pruebas: modelo y JSON, preferencias y `MemoryStore`, filtros por estado, búsqueda con tildes y mayúsculas, `TasksViewModel`, repositorios falsos, navegación, formulario, errores, CRUD con la API simulada y accesibilidad (contraste, objetivos táctiles, etiquetas, texto al 200 % y filtros con texto grande). Las pruebas no llaman a internet.
 
 ## Estructura
 
-- `lib/main.dart` — interfaz, datos de ejemplo y rutas
-- `test/widget_test.dart` — prueba de navegación
-- `pubspec.yaml`, `pubspec.lock` — dependencias
-- `LEEME.md` — guía de la sesión
-- `EVIDENCIAS.md` — procedencia de las capturas
-- `docs/evidencias/` — PNG y MP4 de esta sesión
+- `lib/main.dart` — arranque, lectura de preferencias y `MultiProvider`
+- `lib/app/taskflow_app.dart` — rutas y tema
+- `lib/core/` — tema, preferencias, `SettingsViewModel` y pantalla de configuración
+- `lib/features/tasks/domain/` — modelo `Task`
+- `lib/features/tasks/data/` — repositorios y `TaskApiService`
+- `lib/features/tasks/presentation/` — pantallas, widgets y `TasksViewModel`
+- `test/` — 75 pruebas de modelo, datos, ViewModel, widgets y accesibilidad
+- `docs/evidencias/` — capturas y consolas de las sesiones
 - `android/` — aplicación `com.example.taskflow`
 - `ios/`, `linux/`, `macos/`, `web/`, `windows/` — plataformas del proyecto Flutter
 
@@ -636,3 +624,36 @@ Contenido del archivo de preferencias antes de cerrar (bytes no imprimibles como
 ```
 
 El emulador ya estaba en modo oscuro, por eso la opción **Sistema** se ve oscura y se eligió **Claro** para que el cambio de tema se note en las capturas.
+
+## Sesión 14 · Búsqueda, filtros y accesibilidad
+
+La lista incorpora búsqueda por título y filtros por estado y prioridad. `TasksViewModel` conserva la lista original y calcula `visibleTasks` con `matchesFilter`, `matchesQuery` y la prioridad; `foldText` ignora mayúsculas, tildes y espacios. `TaskSearchControls` reúne el campo de búsqueda, los segmentos Todas/Pendientes/Completadas, las opciones de prioridad y el botón Limpiar; si no hay coincidencias muestra un mensaje y Limpiar recupera la lista sin volver a pedir datos a la API.
+
+La revisión de accesibilidad comprobó contraste, objetivos táctiles, etiquetas semánticas y texto al 200 %. Con texto grande los filtros no parten palabras: los segmentos crecen y la fila se puede desplazar de lado (`SingleChildScrollView` horizontal). El arreglo está en el commit [`d7db6c1`](https://github.com/Mildreth-SC/taskflow/commit/d7db6c1).
+
+Comprobaciones: `dart format lib test` sin cambios, `flutter analyze` sin problemas y `flutter test` con 75 pruebas. Evidencias en [`docs/evidencias`](docs/evidencias) (`sesion-14-01` a `sesion-14-07` y `sesion-14-consola.txt`). Commit de evidencias: [`3a8e4c4`](https://github.com/Mildreth-SC/taskflow/commit/3a8e4c4).
+
+## Sesión 15 · Refactorización, documentación y preparación de entrega
+
+No se agregaron funciones nuevas: se ordenó la estructura por capas, se mantuvo el comportamiento y se documentó el proyecto para que otra persona pueda ejecutarlo. `dart format lib test` no cambió archivos, `flutter analyze` no reportó problemas y `flutter test` pasó las 75 pruebas.
+
+### Arquitectura
+
+![Diagrama de arquitectura de TaskFlow](docs/evidencias/sesion-15-arquitectura.png)
+
+La app usa MVVM: las pantallas y widgets leen `TasksViewModel` y `SettingsViewModel` con Provider; los ViewModels llaman a `TaskRepository` (remoto o local). `RemoteTaskRepository` usa `TaskApiService` con Dio contra JSONPlaceholder. `SettingsViewModel` guarda nombre, tema y filtro en `UserPreferences`, que usa `SharedPreferencesAsync`. Las pruebas reemplazan la API y el almacenamiento por `FakeTaskRepository`, `MemoryStore` y `LocalTaskRepository`.
+
+### Pruebas y análisis
+
+Salida real de los comandos en [`docs/evidencias/sesion-15-consola.txt`](docs/evidencias/sesion-15-consola.txt):
+
+- `flutter analyze`: `No issues found!`
+- `flutter test`: 75 pruebas, todas pasan.
+
+### Limitaciones conocidas
+
+- JSONPlaceholder simula las escrituras: el POST devuelve un id y al recargar vuelven los datos originales. La app lo documenta y no promete persistencia remota.
+- No hay autenticación: el nombre es una preferencia local y no se envía a la API.
+- La app no guarda tareas en una base de datos local; el repositorio local solo se usa en pruebas.
+- El APK release se firma con la clave de depuración para el curso; no es una firma de publicación.
+
