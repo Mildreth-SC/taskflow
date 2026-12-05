@@ -1,0 +1,29 @@
+# Sesión 14 - consola real (guardada al momento, sin reconstruir)
+
+## flutter run (copiado del log de flutter run apenas cargó la lista)
+I/FlutterActivityAndFragmentDelegate( 4160): If you are attempting to set --enable-dart-profiling via Intent extras to launch a Flutter component outside of using the Flutter CLI, note that support for setting engine flags on Android via Intent will soon be dropped; see https://github.com/flutter/flutter/issues/180686 for more information on this breaking change. To migrate, set --enable-dart-profiling or any other flags specified via Intent extras on the command line instead or see https://github.com/flutter/flutter/blob/main/docs/engine/Flutter-Android-Engine-Flags.md for alternative methods.
+I/flutter ( 4160): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+I/flutter ( 4160): GET /todos?userId=2 → HTTP 200
+I/flutter ( 4160): POST /todos → HTTP 201
+
+## adb logcat -s flutter (después de crear la tarea y de usar búsqueda/filtros)
+# Buscar, filtrar y Limpiar no hacen peticiones: solo aparece el POST de la tarea nueva.
+--------- beginning of main
+11-24 17:41:48.802  4160  4160 I flutter : POST /todos → HTTP 201
+
+## flutter test (búsqueda, filtros y accesibilidad)
+00:00 +0: loading C:/Users/guano/Desktop/taskflow/test/task_search_test.dart
+00:00 +0: C:/Users/guano/Desktop/taskflow/test/task_search_test.dart: la búsqueda ignora mayúsculas, tildes y espacios
+00:00 +1: C:/Users/guano/Desktop/taskflow/test/task_search_test.dart: estado, prioridad y texto se combinan
+00:00 +2: C:/Users/guano/Desktop/taskflow/test/task_search_test.dart: filtrar no borra la lista original y Limpiar la recupera
+00:00 +3: C:/Users/guano/Desktop/taskflow/test/task_search_test.dart: foldText normaliza tildes y mayúsculas
+00:00 +4: C:/Users/guano/Desktop/taskflow/test/task_search_widgets_test.dart: buscar no distingue mayúsculas
+00:03 +5: C:/Users/guano/Desktop/taskflow/test/task_search_widgets_test.dart: buscar no distingue mayúsculas
+00:03 +6: C:/Users/guano/Desktop/taskflow/test/accessibility_test.dart: lista: contraste, objetivos táctiles y etiquetas (tema oscuro)
+00:03 +7: C:/Users/guano/Desktop/taskflow/test/task_search_widgets_test.dart: estado y prioridad se combinan con la búsqueda
+00:04 +8: C:/Users/guano/Desktop/taskflow/test/accessibility_test.dart: formulario y configuración cumplen las guías
+00:04 +9: C:/Users/guano/Desktop/taskflow/test/task_search_widgets_test.dart: sin resultados muestra mensaje y Limpiar filtros recupera todo
+00:04 +10: C:/Users/guano/Desktop/taskflow/test/task_search_widgets_test.dart: sin resultados muestra mensaje y Limpiar filtros recupera todo
+00:05 +11: C:/Users/guano/Desktop/taskflow/test/accessibility_test.dart: con texto al 200 % no hay desbordes
+00:05 +12: C:/Users/guano/Desktop/taskflow/test/task_search_widgets_test.dart: la X del campo borra solo la búsqueda
+00:06 +13: All tests passed!
