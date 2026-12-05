@@ -1,6 +1,6 @@
 # TaskFlow
 
-App de tareas del curso de Flutter. La entrega final reúne búsqueda, filtros, preferencias y accesibilidad; el APK release y el documento de entrega se agregan en la sesión 16. La guía del laboratorio sigue en [LEEME.md](LEEME.md). La procedencia de las capturas está en [EVIDENCIAS.md](EVIDENCIAS.md).
+App de tareas del curso de Flutter. La entrega final reúne búsqueda, filtros, preferencias y accesibilidad; el APK release y el documento de entrega se incluyen en la sesión 16. La guía del laboratorio sigue en [LEEME.md](LEEME.md). La procedencia de las capturas está en [EVIDENCIAS.md](EVIDENCIAS.md).
 
 **Evidencias de la entrega final:** [docs/evidencias](docs/evidencias).
 
@@ -20,7 +20,8 @@ Cada sesión se entrega con su propia rama de https://github.com/Mildreth-SC/tas
 - Repositorio: https://github.com/Mildreth-SC/taskflow
 - Evidencias: [docs/evidencias](docs/evidencias)
 - Arquitectura, pruebas y limitaciones: en este README.
-- El APK release y `docs/entrega-final.md` se agregan en la sesión 16.
+- [Documento de entrega final](docs/entrega-final.md)
+- [APK release de curso](entrega/TaskFlow-release.apk)
 
 ## Qué hace la app
 
